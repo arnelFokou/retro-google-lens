@@ -1,4 +1,5 @@
 import json
+from urllib.parse import urlencode
 
 from agent import Agent
 
@@ -30,9 +31,20 @@ class GoogleLensVlmAgent(Agent):
 
         return json.loads(completion.choices[0].message.content)
 
+    def get_search_url(self, image_path):
+            """Renvoie l'URL Google Images correspondant au contenu de l'image."""
+            description = self.ask_vlm(image_path)
+            google_research = description["requete_recherche"],
+            confiance = description["confiance"]
+            params = {"q": google_research, "udm": 2}  # udm=2 : onglet Images
+            url = f"https://www.google.com/search?{urlencode(params)}"
+            return google_research, confiance, url
+    
+    
+
 
 if __name__ == "__main__" :
     img_path = "./example.png"
     
-    description = GoogleLensVlmAgent().ask_vlm(img_path)
+    description = GoogleLensVlmAgent().get_search_url(img_path)
     print(description)
