@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Retro Google Lens</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f4fd8'/><circle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='4'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="page" data-etat="accueil">
+    <header>
+      <h1>Retro Google Lens</h1>
+      <p id="intro">Montrez une image : l'outil identifie ce qu'elle contient et vous aide à le retrouver sur Google.</p>
+    </header>
+
+    <div class="contenu">
+      <figure id="apercu" hidden>
+        <img id="apercu-image" alt="Image en cours d'analyse">
+      </figure>
+
+      <div class="panneau">
+        <section id="chargement" class="carte" hidden>
+          <span class="roue" aria-hidden="true"></span>
+          <p>Analyse en cours…</p>
+          <button type="button" id="btn-annuler">Annuler</button>
+        </section>
+
+        <section id="erreur" class="carte" hidden>
+          <h2 id="erreur-titre" tabindex="-1">L'analyse n'a pas abouti</h2>
+          <p id="erreur-texte"></p>
+          <button type="button" class="principal" id="btn-erreur"></button>
+        </section>
+
+        <section id="resultat" class="carte" hidden>
+          <h2 id="resultat-titre" tabindex="-1">Description</h2>
+          <p id="description"></p>
+          <button type="button" id="btn-copier">Copier</button>
+
+          <div id="confiance">
+            <h2 id="confiance-titre">Confiance</h2>
+            <p><strong id="confiance-niveau"></strong> <span id="confiance-valeur"></span></p>
+            <div id="jauge" role="meter" aria-labelledby="confiance-titre" aria-valuemin="0" aria-valuemax="100"><div></div></div>
+            <p id="confiance-alerte">Le modèle n'est pas très sûr de lui, vérifiez le résultat.</p>
+          </div>
+
+          <a id="lien-google" class="bouton principal" target="_blank" rel="noopener noreferrer">Retrouver l'image sur Google</a>
+          <p id="sans-lien">Aucune recherche Google à proposer. Essayez une image plus nette ou mieux cadrée.</p>
+        </section>
+
+        <div class="actions">
+          <button type="button" class="principal" id="btn-photo"><span aria-hidden="true">📷</span> <span id="texte-photo">Prendre une photo</span></button>
+          <button type="button" id="btn-importer"><span aria-hidden="true">📁</span> <span id="texte-importer">Importer une image</span></button>
+        </div>
+        <p id="aide-depot">Vous pouvez aussi glisser une image sur cette page.</p>
+      </div>
+    </div>
+
+    <section id="historique" hidden>
+      <div class="historique-tete">
+        <h2>Dernières analyses</h2>
+        <button type="button" id="btn-effacer">Effacer</button>
+      </div>
+      <ul id="vignettes"></ul>
+    </section>
+
+    <p id="annonce" class="lecteur-ecran" aria-live="polite"></p>
+  </main>
+
+  <input type="file" id="fichier-photo" accept="image/*" capture="environment" aria-label="Prendre une photo" hidden>
+  <input type="file" id="fichier-import" accept="image/jpeg,image/png,image/webp" aria-label="Importer une image" hidden>
+
+  <dialog id="webcam" aria-labelledby="webcam-titre">
+    <h2 id="webcam-titre">Cadrez l'élément à identifier</h2>
+    <video id="webcam-video" playsinline muted></video>
+    <div class="webcam-actions">
+      <button type="button" class="principal" id="btn-capturer" disabled>Prendre la photo</button>
+      <button type="button" id="btn-fermer">Fermer</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

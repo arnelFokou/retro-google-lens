@@ -1,0 +1,214 @@
+:root {
+  color-scheme: light dark;
+  --fond: #f7f8fa;
+  --surface: #fff;
+  --texte: #171b24;
+  --texte-doux: #545c6b;
+  --bord: #7d8696;
+  --piste: #e1e5ec;
+  --accent: #1f4fd8;
+  --accent-survol: #183fae;
+  --sur-accent: #fff;
+  --elevee: #1d7a43;
+  --moyenne: #a86200;
+  --faible: #c0322b;
+  --ombre: 0 1px 2px rgb(20 30 60 / .06), 0 6px 20px rgb(20 30 60 / .07);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #12151b;
+    --surface: #1c2029;
+    --texte: #eef0f4;
+    --texte-doux: #adb5c4;
+    --bord: #7a8394;
+    --piste: #363d4b;
+    --accent: #9db8ff;
+    --accent-survol: #bccfff;
+    --sur-accent: #0e1a3d;
+    --elevee: #62c98a;
+    --moyenne: #e9ab4b;
+    --faible: #f58a82;
+    --ombre: none;
+  }
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+h1, h2, p, figure, ul { margin: 0; }
+h1 { font-size: 1.75rem; line-height: 1.2; letter-spacing: -.02em; }
+h2 { font-size: 1rem; line-height: 1.4; }
+
+main {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: max(1.5rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+           max(2rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+}
+
+header { margin-bottom: 1.5rem; }
+#intro { margin-top: .5rem; max-width: 36rem; color: var(--texte-doux); text-wrap: pretty; }
+
+/* Boutons */
+button, .bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding: .5rem 1.125rem;
+  border: 1px solid var(--bord);
+  border-radius: .75rem;
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .15s, border-color .15s;
+}
+
+button:hover { border-color: var(--accent); }
+.principal { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); }
+.principal:hover { background: var(--accent-survol); border-color: var(--accent-survol); }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h2:focus { outline: none; }
+
+.actions { display: grid; gap: .75rem; }
+.actions button { min-height: 3.75rem; }
+#aide-depot { display: none; color: var(--texte-doux); }
+
+/* Après une analyse, l'action principale est le lien Google. */
+[data-etat="resultat"] .actions .principal,
+[data-etat="erreur"] .actions .principal {
+  background: var(--surface);
+  border-color: var(--bord);
+  color: var(--texte);
+}
+[data-etat="resultat"] .actions .principal:hover,
+[data-etat="erreur"] .actions .principal:hover { border-color: var(--accent); }
+
+/* Image et panneau */
+.contenu, .panneau { display: grid; gap: 1rem; align-content: start; }
+
+#apercu {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--piste);
+}
+#apercu-image { display: block; max-width: 100%; max-height: 45vh; }
+
+.carte {
+  display: grid;
+  gap: .75rem;
+  justify-items: start;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: var(--ombre);
+  overflow-wrap: anywhere;
+  animation: apparaitre .2s ease-out;
+}
+@keyframes apparaitre { from { opacity: 0; } }
+
+#chargement { grid-template-columns: auto 1fr auto; align-items: center; }
+.roue {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 3px solid var(--piste);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: tourner .9s linear infinite;
+}
+@keyframes tourner { to { transform: rotate(1turn); } }
+
+#description { font-size: 1.375rem; line-height: 1.4; }
+#confiance { display: grid; gap: .375rem; width: 100%; margin: .5rem 0; }
+#confiance-niveau { color: var(--niveau); }
+#jauge { height: .625rem; border-radius: 1rem; background: var(--piste); overflow: hidden; }
+#jauge div { height: 100%; border-radius: inherit; background: var(--niveau); transition: width .3s ease-out; }
+#confiance-alerte, #sans-lien { color: var(--texte-doux); }
+#lien-google, #btn-erreur { width: 100%; min-height: 3.25rem; }
+
+/* Historique */
+#historique { margin-top: 2.5rem; }
+.historique-tete { display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem; }
+#vignettes { display: flex; flex-wrap: wrap; gap: .75rem; padding: 0; list-style: none; }
+#vignettes button { width: 4.75rem; height: 4.75rem; padding: 0; overflow: hidden; }
+#vignettes button[aria-current] { border: 3px solid var(--accent); }
+#vignettes img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Webcam */
+dialog {
+  width: min(44rem, calc(100vw - 2rem));
+  padding: 1.25rem;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--texte);
+}
+dialog::backdrop { background: rgb(8 12 24 / .65); }
+dialog video {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  aspect-ratio: 4 / 3;
+  margin: .75rem 0 1rem;
+  border-radius: .75rem;
+  background: #000;
+}
+.webcam-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.webcam-actions .principal { flex: 1 1 14rem; min-height: 3.5rem; }
+
+body.depot main { outline: 3px dashed var(--accent); outline-offset: -.5rem; border-radius: 1.5rem; }
+
+.lecteur-ecran {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Tablette */
+@media (min-width: 40rem) {
+  main { padding-inline: 2rem; padding-top: 2.5rem; }
+  h1 { font-size: 2.25rem; }
+  .actions { grid-template-columns: 1fr 1fr; }
+  [data-etat="accueil"] { max-width: 48rem; }
+  [data-etat="accueil"] .actions button { min-height: 7rem; font-size: 1.1875rem; }
+}
+
+/* Tablette en paysage et ordinateur : image et résultat côte à côte */
+@media (min-width: 56rem) {
+  main:not([data-etat="accueil"]) .contenu:has(#apercu:not([hidden])) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
+  #apercu { align-self: start; }
+  #apercu-image { max-height: 65vh; }
+}
+
+@media (pointer: fine) {
+  [data-etat="accueil"] #aide-depot { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; }
+  .carte { animation: none; }
+  .roue { animation-duration: 4s; }
+}

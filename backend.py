@@ -10,6 +10,7 @@ class GoogleLensVlmAgent(Agent):
     def ask_vlm(self,image_path):
         completion = self.client.chat.completions.create(
         model="qwen/qwen3.8-27b",
+        temperature = 0,
         response_format = {"type": "json_object"},
         messages=[
             {
@@ -23,7 +24,7 @@ class GoogleLensVlmAgent(Agent):
                     {
                         "type": "image_url",
                         "image_url":{
-                            "url" : f"data:image/jpeg;base64,{Agent.encode_image_to_base64(image_path = img_path)}"
+                            "url" : f"data:image/jpeg;base64,{Agent.encode_image_to_base64(image_path = image_path)}"
                         }
                     }
                 ]     }    ]
@@ -32,13 +33,13 @@ class GoogleLensVlmAgent(Agent):
         return json.loads(completion.choices[0].message.content)
 
     def get_search_url(self, image_path):
-            """Renvoie l'URL Google Images correspondant au contenu de l'image."""
-            description = self.ask_vlm(image_path)
-            google_research = description["requete_recherche"],
-            confiance = description["confiance"]
-            params = {"q": google_research, "udm": 2}  # udm=2 : onglet Images
-            url = f"https://www.google.com/search?{urlencode(params)}"
-            return google_research, confiance, url
+        """Renvoie la requête, la confiance et l'URL Google Images."""
+        resultat = self.ask_vlm(image_path)
+        google_research = resultat["requete_recherche"]
+        confiance = resultat["confiance"]
+        params = {"q": google_research, "udm": 2}  # udm=2 : onglet Images
+        url = f"https://www.google.com/search?{urlencode(params)}"
+        return google_research, confiance, url
     
     
 
